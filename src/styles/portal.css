@@ -1,0 +1,301 @@
+/*
+ * Portal 表面令牌（Persuade 门户）：编辑式、纸面感、品牌表达优先。
+ * - 词表：paper / card / inset / wash / inverse / ink / ink-soft / rule / brand / highlight / 状态 / 编辑体
+ * - 不定义 Admin 的 sidebar / well / field / chart 等角色；取值、字体、圆角、阴影、动效均为 Portal 自己的
+ * - 仅在 [data-surface='portal'] 作用域生效，同时把共享原语契约改绑到 Portal 令牌
+ */
+
+[data-surface='portal'] {
+  /* 契约改绑：共享原语在 Portal 下自动换成 Portal 的皮肤（品牌色、编辑体标题、更柔的圆角与阴影） */
+  --canvas: var(--portal-paper);
+  --surface: var(--portal-card);
+  --raised: var(--portal-card);
+  --field: var(--portal-card);
+  --well: var(--portal-inset);
+  --subtle: var(--portal-inset);
+  --selected: var(--portal-wash);
+  --sidebar: var(--portal-inset);
+
+  --ink: var(--portal-ink);
+  --ink-muted: var(--portal-ink-soft);
+  --on-accent: var(--portal-on-brand);
+  --on-danger: var(--portal-on-danger);
+
+  --line: var(--portal-rule);
+  --line-strong: var(--portal-rule-strong);
+  --focus: var(--portal-focus);
+
+  --accent: var(--portal-brand);
+  --accent-hover: var(--portal-brand-hover);
+  --accent-text: var(--portal-brand-ink);
+
+  --success: var(--portal-success);
+  --warning: var(--portal-warning);
+  --danger: var(--portal-danger);
+  --danger-hover: var(--portal-danger-hover);
+  --info: var(--portal-info);
+
+  --scrim: var(--portal-scrim);
+  --soft-mix: var(--portal-soft-mix);
+  --elevation-card: var(--portal-elevation-card);
+  --elevation-float: var(--portal-elevation-float);
+  --elevation-top: var(--portal-elevation-top);
+
+  --surface-display-font: var(--stack-fraunces);
+  --surface-radius-sm: 6px;
+  --surface-radius-md: 10px;
+  --surface-radius-lg: 16px;
+  --surface-radius-xl: 24px;
+
+  /* 动效契约（Persuade 性格：编辑式、分段、滚动驱动；与 Admin 的节奏分叉） */
+  --portal-motion-fast: 140ms;
+  --portal-motion-base: 220ms;
+  --portal-motion-slow: 420ms;
+  --portal-motion-reveal: 640ms;
+  --portal-motion-stagger: 70ms;
+  --portal-motion-distance: 10px;
+  --duration-fast: var(--portal-motion-fast);
+  --duration-base: var(--portal-motion-base);
+  --duration-slow: var(--portal-motion-slow);
+  --duration-reveal: var(--portal-motion-reveal);
+  --stagger: var(--portal-motion-stagger);
+  --motion-distance: var(--portal-motion-distance);
+  --ease-enter: var(--ease-editorial);
+  --ease-exit: var(--ease-out-expo);
+}
+
+/* studio-slate × 浅色：冷纸、墨字、钴蓝品牌、赭石高亮 */
+[data-surface='portal'],
+html[data-theme='studio-slate'] [data-surface='portal'] {
+  --portal-paper: #f5f3ee;
+  --portal-card: #fffdf8;
+  --portal-inset: #ece8df;
+  --portal-wash: #e3ddd0;
+  --portal-inverse: #161a22;
+
+  --portal-ink: #1b1f27;
+  --portal-ink-soft: #545a66;
+  --portal-on-brand: #ffffff;
+  --portal-on-inverse: #f7f4ec;
+  --portal-on-inverse-soft: #c4c1b8;
+
+  --portal-rule: #ddd7ca;
+  --portal-rule-strong: #7c7f87;
+  --portal-inverse-rule: #343a47;
+  --portal-focus: #1d4ed8;
+
+  --portal-brand: #1e4fd7;
+  --portal-brand-hover: #173fae;
+  --portal-brand-ink: #1b46be;
+  --portal-highlight: #983a18;
+
+  --portal-success: #186033;
+  --portal-warning: #7e4408;
+  --portal-danger: #a61e18;
+  --portal-danger-hover: #8c1914;
+  --portal-info: #175579;
+  --portal-on-danger: #ffffff;
+
+  --portal-scrim: rgb(20 18 14 / 0.45);
+  --portal-soft-mix: 14%;
+  --portal-elevation-card: 0 1px 2px rgb(28 25 20 / 0.05), 0 12px 32px -16px rgb(28 25 20 / 0.12);
+  --portal-elevation-float:
+    0 24px 64px -24px rgb(28 25 20 / 0.28), 0 4px 12px rgb(28 25 20 / 0.08);
+  --portal-elevation-top: none;
+}
+
+/* warm-editorial × 浅色：燕麦纸、赤陶品牌、苔绿高亮 */
+html[data-theme='warm-editorial'] [data-surface='portal'] {
+  --portal-paper: #f6efe2;
+  --portal-card: #fffbf3;
+  --portal-inset: #efe5d3;
+  --portal-wash: #e8dbc5;
+  --portal-inverse: #2a1f17;
+
+  --portal-ink: #2a2119;
+  --portal-ink-soft: #66584a;
+  --portal-on-brand: #fff9f0;
+  --portal-on-inverse: #f8f0e3;
+  --portal-on-inverse-soft: #c9bca9;
+
+  --portal-rule: #dfd2bd;
+  --portal-rule-strong: #857560;
+  --portal-inverse-rule: #4a3b2e;
+  --portal-focus: #9a3412;
+
+  --portal-brand: #9a3412;
+  --portal-brand-hover: #7c2a0e;
+  --portal-brand-ink: #8e2f10;
+  --portal-highlight: #3f6212;
+
+  --portal-success: #365f18;
+  --portal-warning: #7c4b05;
+  --portal-danger: #a61e18;
+  --portal-danger-hover: #8c1914;
+  --portal-info: #175579;
+  --portal-on-danger: #ffffff;
+
+  --portal-scrim: rgb(42 31 23 / 0.45);
+  --portal-soft-mix: 14%;
+  --portal-elevation-card: 0 1px 2px rgb(42 31 23 / 0.05), 0 12px 32px -16px rgb(42 31 23 / 0.12);
+  --portal-elevation-float:
+    0 24px 64px -24px rgb(42 31 23 / 0.28), 0 4px 12px rgb(42 31 23 / 0.08);
+  --portal-elevation-top: none;
+}
+
+/* nordic-emerald × 浅色：雾纸、松绿品牌、赭黄高亮 */
+html[data-theme='nordic-emerald'] [data-surface='portal'] {
+  --portal-paper: #f1f4f0;
+  --portal-card: #fbfdfa;
+  --portal-inset: #e6ece7;
+  --portal-wash: #dae3dc;
+  --portal-inverse: #14231b;
+
+  --portal-ink: #17231d;
+  --portal-ink-soft: #55645c;
+  --portal-on-brand: #f6fbf7;
+  --portal-on-inverse: #eef5ef;
+  --portal-on-inverse-soft: #b8c7bd;
+
+  --portal-rule: #d3ddd5;
+  --portal-rule-strong: #7a8980;
+  --portal-inverse-rule: #2e4437;
+  --portal-focus: #14532d;
+
+  --portal-brand: #14532d;
+  --portal-brand-hover: #0e3f22;
+  --portal-brand-ink: #12512b;
+  --portal-highlight: #855006;
+
+  --portal-success: #385f1a;
+  --portal-warning: #7e4c06;
+  --portal-danger: #a61e18;
+  --portal-danger-hover: #8c1914;
+  --portal-info: #0e5270;
+  --portal-on-danger: #ffffff;
+
+  --portal-scrim: rgb(20 35 27 / 0.45);
+  --portal-soft-mix: 14%;
+  --portal-elevation-card: 0 1px 2px rgb(20 35 27 / 0.05), 0 12px 32px -16px rgb(20 35 27 / 0.12);
+  --portal-elevation-float:
+    0 24px 64px -24px rgb(20 35 27 / 0.28), 0 4px 12px rgb(20 35 27 / 0.08);
+  --portal-elevation-top: none;
+}
+
+/* studio-slate × 暗色：墨黑纸、暖白字、亮钴蓝品牌、杏色高亮 */
+html.dark [data-surface='portal'],
+html.dark[data-theme='studio-slate'] [data-surface='portal'] {
+  --portal-paper: #101216;
+  --portal-card: #171a21;
+  --portal-inset: #1d212a;
+  --portal-wash: #262b36;
+  --portal-inverse: #ece7db;
+
+  --portal-ink: #e7e4dc;
+  --portal-ink-soft: #a9a79f;
+  --portal-on-brand: #0a1020;
+  --portal-on-inverse: #1a1d24;
+  --portal-on-inverse-soft: #4a4e57;
+
+  --portal-rule: #2a2f3a;
+  --portal-rule-strong: #737a88;
+  --portal-inverse-rule: #d2ccbe;
+  --portal-focus: #8fb0ff;
+
+  --portal-brand: #6e9bff;
+  --portal-brand-hover: #8fb0ff;
+  --portal-brand-ink: #9dbbff;
+  --portal-highlight: #f0a070;
+
+  --portal-success: #6fd08c;
+  --portal-warning: #f0b45a;
+  --portal-danger: #ff8a80;
+  --portal-danger-hover: #ffa8a0;
+  --portal-info: #7cc7e8;
+  --portal-on-danger: #1a0b0a;
+
+  --portal-scrim: rgb(0 0 0 / 0.65);
+  --portal-soft-mix: 20%;
+  --portal-elevation-card: 0 1px 0 rgb(255 255 255 / 0.04), 0 16px 40px -24px rgb(0 0 0 / 0.6);
+  --portal-elevation-float:
+    0 24px 64px -16px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.08);
+  --portal-elevation-top: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+/* warm-editorial × 暗色：深咖纸、奶白字、蜜桃赤陶品牌、嫩苔高亮 */
+html.dark[data-theme='warm-editorial'] [data-surface='portal'] {
+  --portal-paper: #15110c;
+  --portal-card: #1e1812;
+  --portal-inset: #261e16;
+  --portal-wash: #32281d;
+  --portal-inverse: #efe4d2;
+
+  --portal-ink: #ece2d2;
+  --portal-ink-soft: #b3a795;
+  --portal-on-brand: #1b0f08;
+  --portal-on-inverse: #1e1711;
+  --portal-on-inverse-soft: #5a4c3e;
+
+  --portal-rule: #33291f;
+  --portal-rule-strong: #857663;
+  --portal-inverse-rule: #d5c6b0;
+  --portal-focus: #f0a36b;
+
+  --portal-brand: #f0a36b;
+  --portal-brand-hover: #f6b98a;
+  --portal-brand-ink: #f4b184;
+  --portal-highlight: #b5d97a;
+
+  --portal-success: #8fd17a;
+  --portal-warning: #f2c14e;
+  --portal-danger: #ff9389;
+  --portal-danger-hover: #ffb0a8;
+  --portal-info: #7fcbe0;
+  --portal-on-danger: #1e0d0b;
+
+  --portal-scrim: rgb(0 0 0 / 0.65);
+  --portal-soft-mix: 20%;
+  --portal-elevation-card: 0 1px 0 rgb(255 255 255 / 0.04), 0 16px 40px -24px rgb(0 0 0 / 0.6);
+  --portal-elevation-float:
+    0 24px 64px -16px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.08);
+  --portal-elevation-top: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+/* nordic-emerald × 暗色：深松纸、雾白字、薄荷松绿品牌、暖赭高亮 */
+html.dark[data-theme='nordic-emerald'] [data-surface='portal'] {
+  --portal-paper: #0c120f;
+  --portal-card: #131b16;
+  --portal-inset: #1a241e;
+  --portal-wash: #24322a;
+  --portal-inverse: #e6eee8;
+
+  --portal-ink: #dde7e0;
+  --portal-ink-soft: #a0b0a6;
+  --portal-on-brand: #06130c;
+  --portal-on-inverse: #12201a;
+  --portal-on-inverse-soft: #4e6257;
+
+  --portal-rule: #24322a;
+  --portal-rule-strong: #6f8277;
+  --portal-inverse-rule: #c3d2c8;
+  --portal-focus: #7fd6a4;
+
+  --portal-brand: #7fd6a4;
+  --portal-brand-hover: #9be3b8;
+  --portal-brand-ink: #8adfb0;
+  --portal-highlight: #f2c464;
+
+  --portal-success: #9bdb7e;
+  --portal-warning: #f0c75e;
+  --portal-danger: #ff9389;
+  --portal-danger-hover: #ffb0a8;
+  --portal-info: #7cc7e0;
+  --portal-on-danger: #1e0d0b;
+
+  --portal-scrim: rgb(0 0 0 / 0.65);
+  --portal-soft-mix: 20%;
+  --portal-elevation-card: 0 1px 0 rgb(255 255 255 / 0.04), 0 16px 40px -24px rgb(0 0 0 / 0.6);
+  --portal-elevation-float:
+    0 24px 64px -16px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.08);
+  --portal-elevation-top: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}

@@ -1,0 +1,40 @@
+/* 特殊视觉效果：只放可复用的效果类，组件里不复制粘贴 */
+
+/*
+ * Portal 首屏专用的纸面光晕：品牌色与高亮色的极淡径向渐变，高度 ≤ 480px，底部渐隐到纸面。
+ * 只允许出现在 Portal 首屏（docs/reference/design-system.md §5）；Admin 工作台禁止使用。
+ */
+@utility portal-halo {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: min(480px, 64vh);
+    pointer-events: none;
+    background:
+      radial-gradient(
+        46% 66% at 22% 16%,
+        color-mix(in oklch, var(--portal-brand) 10%, transparent),
+        transparent 72%
+      ),
+      radial-gradient(
+        40% 58% at 80% 24%,
+        color-mix(in oklch, var(--portal-highlight) 9%, transparent),
+        transparent 72%
+      );
+    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
+    mask-image: linear-gradient(to bottom, #000 35%, transparent);
+  }
+}
+
+/* Admin 粘性顶栏的毛玻璃底：颜色取 Admin 画布，滚动内容从下方透出 */
+@utility glass-bar {
+  background-color: var(--admin-canvas);
+  background-color: color-mix(in oklch, var(--admin-canvas) 84%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  backdrop-filter: blur(12px) saturate(1.15);
+}

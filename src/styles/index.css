@@ -1,0 +1,10 @@
+@import 'tailwindcss';
+@import './foundation.css';
+@import './admin.css';
+@import './portal.css';
+@import './base.css';
+@import './effect.css';
+@import './animations.css';
+
+/* 明暗只由 html.dark 切换（与 data-theme 独立）；组件不写 dark: 颜色变体 */
+@custom-variant dark (&:where(.dark, .dark *));

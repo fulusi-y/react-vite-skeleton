@@ -1,0 +1,267 @@
+/*
+ * 动效与连续性工具：只动画 opacity / transform（+ 颜色过渡、clip-path、disclosure 行高）。
+ * 时长、缓动、距离、stagger 来自契约令牌（admin.css 的 :root 与 portal.css 的 [data-surface='portal'] 分别绑定），
+ * 因此同一个共享原语在 Admin 与 Portal 下节奏不同、行为一致。
+ * 路由 / 主题 / 视图切换用 View Transitions（见 lib/motion.ts 与下方 ::view-transition-*）；
+ * 浮层与提示条用 data-state + @starting-style 做可中断的进出场；减弱动效下内容落到终态可见。
+ */
+@theme {
+  /* Portal 编辑式揭示：更长的时长与更柔的缓动，Admin 不使用 */
+  --animate-reveal: reveal-up var(--duration-reveal) var(--ease-editorial) both;
+  --animate-reveal-clip: reveal-clip var(--duration-reveal) var(--ease-editorial) both;
+
+  @keyframes reveal-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* 编辑式标题揭示：clip-path 从下往上揭开，同时轻微上移 */
+  @keyframes reveal-clip {
+    from {
+      opacity: 0;
+      transform: translateY(0.35em);
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      clip-path: inset(0 0 0 0);
+    }
+  }
+}
+
+/* 命名时长：Tailwind 的 duration-* 默认只认裸数值，命名档位在这里注册（值为契约令牌） */
+@utility duration-fast {
+  transition-duration: var(--duration-fast);
+}
+
+@utility duration-base {
+  transition-duration: var(--duration-base);
+}
+
+@utility duration-slow {
+  transition-duration: var(--duration-slow);
+}
+
+@utility ease-enter {
+  transition-timing-function: var(--ease-enter);
+}
+
+/* 分段揭示：配合 animate-reveal 使用，按 --stagger 递增延迟（Portal 首屏最多 6 步） */
+@utility stagger-1 {
+  animation-delay: calc(var(--stagger) * 1);
+}
+
+@utility stagger-2 {
+  animation-delay: calc(var(--stagger) * 2);
+}
+
+@utility stagger-3 {
+  animation-delay: calc(var(--stagger) * 3);
+}
+
+@utility stagger-4 {
+  animation-delay: calc(var(--stagger) * 4);
+}
+
+@utility stagger-5 {
+  animation-delay: calc(var(--stagger) * 5);
+}
+
+@utility stagger-6 {
+  animation-delay: calc(var(--stagger) * 6);
+}
+
+/* 滚动驱动的分区揭示：内容默认可见，支持 animation-timeline 时才随滚动揭示 */
+@utility reveal-view {
+  animation: reveal-up linear both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 28%;
+}
+
+/* 同一屏里的第二、三层内容用更晚的区间，形成先后而不是同时出现 */
+@utility reveal-view-late {
+  animation: reveal-up linear both;
+  animation-timeline: view();
+  animation-range: entry 12% cover 44%;
+}
+
+/* 阅读进度条：scroll() 时间线驱动 scaleX，不监听 scroll 事件 */
+@utility scroll-progress {
+  transform-origin: left center;
+  animation: progress-grow linear both;
+  animation-timeline: scroll(root block);
+}
+
+@keyframes progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* 展开 / 折叠：grid 行高过渡，避免 hidden 硬切（内容保持在 DOM 中，收起时由 inert 移出交互） */
+@utility transition-rows {
+  transition:
+    grid-template-rows var(--duration-base) var(--ease-enter),
+    opacity var(--duration-base) var(--ease-enter);
+}
+
+@utility rows-collapsed {
+  grid-template-rows: 0fr;
+}
+
+@utility rows-expanded {
+  grid-template-rows: 1fr;
+}
+
+/*
+ * 浮层存在感：入场由 @starting-style 从关闭态过渡到打开态，退场由 data-state="closed" 驱动，
+ * 因此中途反向操作也能从当前状态平滑折返。只过渡 opacity / transform。
+ */
+@utility overlay-backdrop {
+  opacity: 1;
+  transition: opacity var(--duration-base) var(--ease-exit);
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  &[data-state='closed'] {
+    opacity: 0;
+  }
+}
+
+@utility overlay-panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity var(--duration-base) var(--ease-exit),
+    transform var(--duration-base) var(--ease-exit);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(var(--motion-distance)) scale(0.98);
+  }
+
+  &[data-state='closed'] {
+    opacity: 0;
+    transform: translateY(var(--motion-distance)) scale(0.98);
+  }
+}
+
+@utility menu-surface {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity var(--duration-fast) var(--ease-exit),
+    transform var(--duration-fast) var(--ease-exit);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  &[data-state='closed'] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@utility toast-surface {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--duration-base) var(--ease-exit),
+    transform var(--duration-base) var(--ease-exit);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(var(--motion-distance));
+  }
+
+  &[data-state='closed'] {
+    opacity: 0;
+    transform: translateY(var(--motion-distance));
+  }
+}
+
+/* View Transitions：路由 / 主题 / 视图切换的整页交叉淡化与共享元素默认节奏 */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--ease-enter);
+}
+
+::view-transition-old(root) {
+  animation-name: view-fade-out;
+}
+
+::view-transition-new(root) {
+  animation-name: view-fade-in;
+}
+
+@keyframes view-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes view-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/*
+ * 减弱动效：去掉位移 / 视差 / 滚动时间线 / 循环；内容默认落到终态可见（animation: none），
+ * 过渡只保留 ≤ 120ms 的 opacity；View Transitions 瞬间完成；滚动进度条隐藏。
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition-duration: 120ms !important;
+    transition-property: opacity !important;
+    scroll-behavior: auto !important;
+  }
+
+  .scroll-progress {
+    display: none;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0.01ms !important;
+  }
+}
+
+html[data-motion='reduced'] *,
+html[data-motion='reduced'] ::before,
+html[data-motion='reduced'] ::after {
+  animation: none !important;
+  transition-duration: 120ms !important;
+  transition-property: opacity !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-motion='reduced'] .scroll-progress {
+  display: none;
+}
+
+html[data-motion='reduced']::view-transition-old(*),
+html[data-motion='reduced']::view-transition-new(*),
+html[data-motion='reduced']::view-transition-group(*) {
+  animation-duration: 0.01ms !important;
+}

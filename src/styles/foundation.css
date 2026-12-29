@@ -1,0 +1,239 @@
+/*
+ * 地基令牌：两个表面共享，只放与视觉语义无关的原语。
+ * - 字体栈、缓动、动效时长、间距 / 断点（Tailwind 默认尺度）
+ * - 共享原语契约：components/ui 与 components/common 只消费这组角色；
+ *   角色值由表面绑定（Admin 绑在 :root，Portal 在 [data-surface='portal'] 覆盖）
+ * - 语义颜色不在这里定义：Admin 见 admin.css，Portal 见 portal.css
+ */
+
+@theme {
+  /* 清空 Tailwind 默认调色板：只允许使用已注册的语义色，构建层面禁掉 bg-gray-900 这类写法 */
+  --color-*: initial;
+
+  --font-sans: var(--stack-sans);
+  --font-mono: var(--stack-mono);
+  /* Portal 专属编辑体；Admin 标题走契约 font-display → Space Grotesk */
+  --font-editorial: var(--stack-fraunces);
+
+  /* 入场缓动、小位移回弹、Portal 编辑式揭示缓动 */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* 圆角档位由表面绑定（见 @theme inline）；移除不允许的默认档 */
+  --radius-xs: initial;
+  --radius-2xl: initial;
+  --radius-3xl: initial;
+  --radius-4xl: initial;
+}
+
+:root {
+  /* 字体原语：组件不直接引用，只通过 font-* 工具类或表面令牌消费 */
+  --stack-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei',
+    sans-serif;
+  --stack-grotesk: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --stack-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --stack-fraunces: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+}
+
+/*
+ * 语义映射：@theme inline 让工具类直接引用运行期变量，
+ * 因此同一个 bg-surface / text-ink 在 Portal 与 Admin 作用域下解析为各自表面的值。
+ */
+@theme inline {
+  /* ---------- 共享原语契约：值由表面绑定（admin.css 绑在 :root，portal.css 绑在 [data-surface='portal']） ---------- */
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-field: var(--field);
+  --color-well: var(--well);
+  --color-subtle: var(--subtle);
+  --color-selected: var(--selected);
+  --color-sidebar: var(--sidebar);
+
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-on-accent: var(--on-accent);
+  --color-on-danger: var(--on-danger);
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-focus: var(--focus);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-info: var(--info);
+
+  --color-accent-soft: color-mix(in oklch, var(--accent-text) var(--soft-mix), transparent);
+  --color-success-soft: color-mix(in oklch, var(--success) var(--soft-mix), transparent);
+  --color-warning-soft: color-mix(in oklch, var(--warning) var(--soft-mix), transparent);
+  --color-danger-soft: color-mix(in oklch, var(--danger) var(--soft-mix), transparent);
+  --color-info-soft: color-mix(in oklch, var(--info) var(--soft-mix), transparent);
+
+  --color-scrim: var(--scrim);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --shadow-card: var(--elevation-card);
+  --shadow-float: var(--elevation-float);
+  --shadow-top: var(--elevation-top);
+
+  --font-display: var(--surface-display-font);
+  --radius-sm: var(--surface-radius-sm);
+  --radius-md: var(--surface-radius-md);
+  --radius-lg: var(--surface-radius-lg);
+  --radius-xl: var(--surface-radius-xl);
+
+  /* ---------- Portal 专属令牌（编辑式表面；Admin 不定义这些角色） ---------- */
+  --color-portal-paper: var(--portal-paper);
+  --color-portal-card: var(--portal-card);
+  --color-portal-inset: var(--portal-inset);
+  --color-portal-wash: var(--portal-wash);
+  --color-portal-inverse: var(--portal-inverse);
+
+  --color-portal-ink: var(--portal-ink);
+  --color-portal-ink-soft: var(--portal-ink-soft);
+  --color-portal-on-brand: var(--portal-on-brand);
+  --color-portal-on-inverse: var(--portal-on-inverse);
+  --color-portal-on-inverse-soft: var(--portal-on-inverse-soft);
+
+  --color-portal-rule: var(--portal-rule);
+  --color-portal-rule-strong: var(--portal-rule-strong);
+  --color-portal-inverse-rule: var(--portal-inverse-rule);
+  --color-portal-focus: var(--portal-focus);
+
+  --color-portal-brand: var(--portal-brand);
+  --color-portal-brand-hover: var(--portal-brand-hover);
+  --color-portal-brand-ink: var(--portal-brand-ink);
+  --color-portal-highlight: var(--portal-highlight);
+
+  --color-portal-success: var(--portal-success);
+  --color-portal-warning: var(--portal-warning);
+  --color-portal-danger: var(--portal-danger);
+  --color-portal-danger-hover: var(--portal-danger-hover);
+  --color-portal-info: var(--portal-info);
+  --color-portal-on-danger: var(--portal-on-danger);
+
+  --color-portal-brand-soft: color-mix(
+    in oklch,
+    var(--portal-brand-ink) var(--portal-soft-mix),
+    transparent
+  );
+  --color-portal-highlight-soft: color-mix(
+    in oklch,
+    var(--portal-highlight) var(--portal-soft-mix),
+    transparent
+  );
+  --color-portal-success-soft: color-mix(
+    in oklch,
+    var(--portal-success) var(--portal-soft-mix),
+    transparent
+  );
+  --color-portal-warning-soft: color-mix(
+    in oklch,
+    var(--portal-warning) var(--portal-soft-mix),
+    transparent
+  );
+  --color-portal-danger-soft: color-mix(
+    in oklch,
+    var(--portal-danger) var(--portal-soft-mix),
+    transparent
+  );
+  --color-portal-info-soft: color-mix(
+    in oklch,
+    var(--portal-info) var(--portal-soft-mix),
+    transparent
+  );
+
+  --shadow-portal-card: var(--portal-elevation-card);
+  --shadow-portal-float: var(--portal-elevation-float);
+  --shadow-portal-top: var(--portal-elevation-top);
+
+  /* Portal 专属展示字号：编辑式标题阶梯，不与 Admin 的 text-xs…3xl 共用 */
+  --text-portal-display: clamp(2.5rem, 6vw, 4.5rem);
+  --text-portal-display--line-height: 1.02;
+  --text-portal-display--letter-spacing: -0.025em;
+  --text-portal-title: clamp(1.875rem, 3.4vw, 2.875rem);
+  --text-portal-title--line-height: 1.1;
+  --text-portal-title--letter-spacing: -0.02em;
+  --text-portal-lead: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --text-portal-lead--line-height: 1.75;
+  --text-portal-eyebrow: 0.75rem;
+  --text-portal-eyebrow--line-height: 1;
+  --text-portal-eyebrow--letter-spacing: 0.18em;
+
+  /* ---------- Admin 专属令牌（工作台表面；Portal 不定义这些角色） ---------- */
+  --color-admin-canvas: var(--admin-canvas);
+  --color-admin-surface: var(--admin-surface);
+  --color-admin-raised: var(--admin-raised);
+  --color-admin-field: var(--admin-field);
+  --color-admin-well: var(--admin-well);
+  --color-admin-subtle: var(--admin-subtle);
+  --color-admin-selected: var(--admin-selected);
+  --color-admin-sidebar: var(--admin-sidebar);
+
+  --color-admin-ink: var(--admin-ink);
+  --color-admin-ink-muted: var(--admin-ink-muted);
+  --color-admin-on-accent: var(--admin-on-accent);
+  --color-admin-on-danger: var(--admin-on-danger);
+
+  --color-admin-line: var(--admin-line);
+  --color-admin-line-strong: var(--admin-line-strong);
+  --color-admin-focus: var(--admin-focus);
+
+  --color-admin-accent: var(--admin-accent);
+  --color-admin-accent-hover: var(--admin-accent-hover);
+  --color-admin-accent-text: var(--admin-accent-text);
+
+  --color-admin-success: var(--admin-success);
+  --color-admin-warning: var(--admin-warning);
+  --color-admin-danger: var(--admin-danger);
+  --color-admin-danger-hover: var(--admin-danger-hover);
+  --color-admin-info: var(--admin-info);
+
+  --color-admin-accent-soft: color-mix(
+    in oklch,
+    var(--admin-accent-text) var(--admin-soft-mix),
+    transparent
+  );
+  --color-admin-success-soft: color-mix(
+    in oklch,
+    var(--admin-success) var(--admin-soft-mix),
+    transparent
+  );
+  --color-admin-warning-soft: color-mix(
+    in oklch,
+    var(--admin-warning) var(--admin-soft-mix),
+    transparent
+  );
+  --color-admin-danger-soft: color-mix(
+    in oklch,
+    var(--admin-danger) var(--admin-soft-mix),
+    transparent
+  );
+  --color-admin-info-soft: color-mix(
+    in oklch,
+    var(--admin-info) var(--admin-soft-mix),
+    transparent
+  );
+
+  --color-admin-scrim: var(--admin-scrim);
+  --color-admin-chart-1: var(--admin-chart-1);
+  --color-admin-chart-2: var(--admin-chart-2);
+  --color-admin-chart-3: var(--admin-chart-3);
+  --color-admin-chart-4: var(--admin-chart-4);
+  --color-admin-chart-5: var(--admin-chart-5);
+
+  --shadow-admin-card: var(--admin-elevation-card);
+  --shadow-admin-float: var(--admin-elevation-float);
+  --shadow-admin-top: var(--admin-elevation-top);
+}

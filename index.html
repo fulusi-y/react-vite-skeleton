@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="React 19 · Vite 8 · Tailwind CSS v4 前端骨架。不绑定第三方 UI 库，Portal 与 Admin 各自拥有独立令牌层。"
+    />
+    <meta name="robots" content="index, follow" />
+    <title>Skeleton：前端骨架与两种设计语言</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // 防闪烁：React 挂载前先恢复上次的主题、明暗与动效偏好。key 与 constants/theme.ts 保持一致
+      try {
+        var storedTheme = localStorage.getItem('ui-theme')
+        var storedMode = localStorage.getItem('ui-mode')
+        var storedMotion = localStorage.getItem('ui-motion')
+        var validThemes = ['studio-slate', 'warm-editorial', 'nordic-emerald']
+        if (validThemes.indexOf(storedTheme) >= 0) {
+          document.documentElement.dataset.theme = storedTheme
+        }
+        var prefersDark =
+          storedMode === 'dark' ||
+          ((storedMode === 'system' || !storedMode) &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches)
+        if (prefersDark) document.documentElement.classList.add('dark')
+        if (storedMotion === 'reduced') {
+          document.documentElement.dataset.motion = 'reduced'
+        }
+      } catch (e) {
+        /* localStorage 不可用时由 ThemeProvider / MotionProvider 兜底 */
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
